@@ -1,0 +1,105 @@
+{
+  "dry_run": false,
+  "checkpoint": "D:\\mozilla\\outputs\\checkpoints\\signal_sanitizer.pt",
+  "fp32_onnx_path": "D:\\mozilla\\outputs\\onnx\\sanitizer_fp32.onnx",
+  "fp32_size_kb": 75.14,
+  "int8_onnx_path": "D:\\mozilla\\outputs\\onnx\\sanitizer_int8.onnx",
+  "int8_size_kb": 74.84,
+  "parity": {
+    "n_samples": 64,
+    "fp32_vs_pytorch": {
+      "mse": 0.0,
+      "rmse": 0.0,
+      "max_abs_diff": 3e-06,
+      "mean_cosine_sim": 1.0
+    },
+    "int8_vs_pytorch": {
+      "mse": 0.0038838,
+      "rmse": 0.06232,
+      "max_abs_diff": 0.989861,
+      "mean_cosine_sim": 0.998058
+    },
+    "int8_vs_fp32": {
+      "mse": 0.0038838,
+      "rmse": 0.06232,
+      "max_abs_diff": 0.989861,
+      "mean_cosine_sim": 0.998058
+    }
+  },
+  "cpu_latency_fp32": [
+    {
+      "intra_threads": 1,
+      "n_iters": 300,
+      "mean_ms": 1.5955,
+      "std_ms": 0.43,
+      "p50_ms": 1.4099,
+      "p95_ms": 2.511,
+      "p99_ms": 3.1508,
+      "min_ms": 1.278,
+      "max_ms": 3.549,
+      "under_20ms_p99": true
+    },
+    {
+      "intra_threads": 4,
+      "n_iters": 300,
+      "mean_ms": 0.9071,
+      "std_ms": 1.4932,
+      "p50_ms": 0.6353,
+      "p95_ms": 1.4398,
+      "p99_ms": 5.0239,
+      "min_ms": 0.4735,
+      "max_ms": 23.4422,
+      "under_20ms_p99": true
+    },
+    {
+      "intra_threads": 8,
+      "n_iters": 300,
+      "mean_ms": 0.5695,
+      "std_ms": 0.122,
+      "p50_ms": 0.5173,
+      "p95_ms": 0.7809,
+      "p99_ms": 1.0039,
+      "min_ms": 0.4749,
+      "max_ms": 1.5301,
+      "under_20ms_p99": true
+    }
+  ],
+  "cpu_latency_int8": [
+    {
+      "intra_threads": 1,
+      "n_iters": 300,
+      "mean_ms": 1.911,
+      "std_ms": 0.5425,
+      "p50_ms": 1.7205,
+      "p95_ms": 2.9401,
+      "p99_ms": 3.395,
+      "min_ms": 1.3438,
+      "max_ms": 3.8594,
+      "under_20ms_p99": true
+    },
+    {
+      "intra_threads": 4,
+      "n_iters": 300,
+      "mean_ms": 0.9091,
+      "std_ms": 0.1225,
+      "p50_ms": 0.8773,
+      "p95_ms": 1.0879,
+      "p99_ms": 1.2936,
+      "min_ms": 0.7096,
+      "max_ms": 1.702,
+      "under_20ms_p99": true
+    },
+    {
+      "intra_threads": 8,
+      "n_iters": 300,
+      "mean_ms": 0.9182,
+      "std_ms": 0.2326,
+      "p50_ms": 0.8598,
+      "p95_ms": 1.3162,
+      "p99_ms": 1.6031,
+      "min_ms": 0.6824,
+      "max_ms": 2.6828,
+      "under_20ms_p99": true
+    }
+  ]
+}

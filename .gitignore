@@ -1,0 +1,16 @@
+.venv/
+.mne_home/
+.pytest_cache/
+.pytest_tmp/
+.benchmarks/
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+data/mne_data/
+data/processed/signals.dat
+data/processed/metadata.npz
+data/processed/_tmp_*
+outputs/bids_demo/
+outputs/bids_dashboard_exports/
+outputs/dashboard_session/

@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cortexveil"
+version = "1.0.0"
+description = "CortexVeil: On-device EEG signal firewall (ONNX) with Ed25519 .ncc BIDS consent wrapper"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.11"
+dependencies = [
+    "torch>=2.5.0",
+    "mne>=1.10.0",
+    "numpy>=2.1.0",
+    "scipy>=1.14.0",
+    "scikit-learn>=1.5.0",
+    "onnx>=1.17.0",
+    "onnxruntime>=1.20.0",
+    "cryptography>=44.0.0",
+    "jsonschema>=4.23.0",
+    "pyEDFlib>=0.1.40",
+    "streamlit>=1.50.0",
+    "plotly>=6.0.0",
+    "pandas>=2.2.0",
+]
+
+[project.scripts]
+cortexveil = "src.ncc.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

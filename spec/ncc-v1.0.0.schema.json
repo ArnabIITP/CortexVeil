@@ -1,0 +1,316 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://open-ncc.org/schemas/ncc-v1.0.0.schema.json",
+  "title": "Neural Consent Container (.ncc) BIDS Sidecar Specification",
+  "description": "Cryptographically signed consent, task-scope, expiry, sanitization-binding, and revocation manifest for BIDS-compatible neural recordings and real-time EEG streams.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "ncc_version",
+    "consent_id",
+    "issued_at",
+    "expires_at",
+    "subject",
+    "grantee",
+    "scope",
+    "sanitization",
+    "bids_binding",
+    "revocation",
+    "signature"
+  ],
+  "properties": {
+    "ncc_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "consent_id": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9._-]+$"
+    },
+    "issued_at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$"
+    },
+    "not_before": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$"
+    },
+    "subject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["bids_subject_id", "subject_key_id"],
+      "properties": {
+        "bids_subject_id": {
+          "type": "string",
+          "pattern": "^sub-[A-Za-z0-9]+$"
+        },
+        "subject_key_id": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "jurisdiction": {
+          "type": "string",
+          "maxLength": 64
+        }
+      }
+    },
+    "grantee": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["app_id", "purpose"],
+      "properties": {
+        "app_id": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9._:/-]+$"
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 512
+        },
+        "organization": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "contact": {
+          "type": "string",
+          "maxLength": 256
+        }
+      }
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "permitted_tasks",
+        "prohibited_uses",
+        "allow_raw_eeg",
+        "allow_storage"
+      ],
+      "properties": {
+        "permitted_tasks": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+:[a-z0-9_.*-]+$"
+          }
+        },
+        "prohibited_uses": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 128
+          }
+        },
+        "allow_raw_eeg": {
+          "type": "boolean"
+        },
+        "allow_storage": {
+          "type": "boolean"
+        },
+        "max_sampling_rate_hz": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "permitted_frequency_bands_hz": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        },
+        "permitted_channels": {
+          "oneOf": [
+            { "type": "string", "const": "*" },
+            {
+              "type": "array",
+              "minItems": 1,
+              "items": { "type": "string", "minLength": 1 }
+            }
+          ]
+        }
+      }
+    },
+    "sanitization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "required",
+        "sanitizer_model_id",
+        "sanitizer_onnx_sha256",
+        "sanitizer_runtime"
+      ],
+      "properties": {
+        "required": {
+          "type": "boolean"
+        },
+        "sanitizer_model_id": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 128
+        },
+        "sanitizer_onnx_sha256": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "sanitizer_runtime": {
+          "type": "string",
+          "enum": ["onnxruntime-fp32", "onnxruntime-int8", "pytorch-fp32"]
+        },
+        "max_latency_budget_ms": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "privacy_attestation": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "cohort_subjects": { "type": "integer", "minimum": 1 },
+            "raw_subject_id_acc": { "type": "number", "minimum": 0, "maximum": 1 },
+            "sanitized_frozen_subject_id_acc": { "type": "number", "minimum": 0, "maximum": 1 },
+            "sanitized_adaptive_subject_id_acc": { "type": "number", "minimum": 0, "maximum": 1 },
+            "retained_mi_acc": { "type": "number", "minimum": 0, "maximum": 1 }
+          }
+        }
+      }
+    },
+    "bids_binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bids_version",
+        "entity_labels",
+        "recording_file",
+        "recording_sha256"
+      ],
+      "properties": {
+        "bids_version": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 32
+        },
+        "entity_labels": {
+          "type": "object",
+          "additionalProperties": { "type": "string" },
+          "required": ["sub", "task"],
+          "properties": {
+            "sub": { "type": "string", "pattern": "^[A-Za-z0-9]+$" },
+            "ses": { "type": "string", "pattern": "^[A-Za-z0-9]+$" },
+            "task": { "type": "string", "pattern": "^[A-Za-z0-9]+$" },
+            "run": { "type": "string", "pattern": "^[A-Za-z0-9]+$" },
+            "desc": { "type": "string", "pattern": "^[A-Za-z0-9]+$" }
+          }
+        },
+        "recording_file": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 256
+        },
+        "recording_sha256": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "sidecar_json": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 256
+        },
+        "sidecar_json_sha256": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "stream_mode": {
+          "type": "boolean"
+        }
+      }
+    },
+    "revocation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["revocation_hash", "hash_algorithm"],
+      "properties": {
+        "revocation_hash": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "hash_algorithm": {
+          "type": "string",
+          "const": "SHA-256"
+        },
+        "crl_uri": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "revocation_note": {
+          "type": "string",
+          "maxLength": 256
+        }
+      }
+    },
+    "signature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "algorithm",
+        "key_id",
+        "public_key_b64",
+        "canonicalization",
+        "domain_separator",
+        "payload_sha256",
+        "sig_b64"
+      ],
+      "properties": {
+        "algorithm": {
+          "type": "string",
+          "const": "Ed25519"
+        },
+        "key_id": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "public_key_b64": {
+          "type": "string",
+          "minLength": 40,
+          "maxLength": 64
+        },
+        "canonicalization": {
+          "type": "string",
+          "const": "NCC-JCS-v1"
+        },
+        "domain_separator": {
+          "type": "string",
+          "const": "NCC-v1.0.0"
+        },
+        "payload_sha256": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "sig_b64": {
+          "type": "string",
+          "minLength": 80,
+          "maxLength": 128
+        }
+      }
+    }
+  }
+}

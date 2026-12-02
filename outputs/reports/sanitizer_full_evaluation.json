@@ -1,0 +1,376 @@
+{
+  "sanitizer_checkpoint": "D:\\mozilla\\outputs\\checkpoints\\signal_sanitizer.pt",
+  "best_epoch": 14,
+  "onnx_benchmark": {
+    "dry_run": false,
+    "checkpoint": "D:\\mozilla\\outputs\\checkpoints\\signal_sanitizer.pt",
+    "fp32_onnx_path": "D:\\mozilla\\outputs\\onnx\\sanitizer_fp32.onnx",
+    "fp32_size_kb": 75.14,
+    "int8_onnx_path": "D:\\mozilla\\outputs\\onnx\\sanitizer_int8.onnx",
+    "int8_size_kb": 74.84,
+    "parity": {
+      "n_samples": 64,
+      "fp32_vs_pytorch": {
+        "mse": 0.0,
+        "rmse": 0.0,
+        "max_abs_diff": 3e-06,
+        "mean_cosine_sim": 1.0
+      },
+      "int8_vs_pytorch": {
+        "mse": 0.0038838,
+        "rmse": 0.06232,
+        "max_abs_diff": 0.989861,
+        "mean_cosine_sim": 0.998058
+      },
+      "int8_vs_fp32": {
+        "mse": 0.0038838,
+        "rmse": 0.06232,
+        "max_abs_diff": 0.989861,
+        "mean_cosine_sim": 0.998058
+      }
+    },
+    "cpu_latency_fp32": [
+      {
+        "intra_threads": 1,
+        "n_iters": 300,
+        "mean_ms": 1.5955,
+        "std_ms": 0.43,
+        "p50_ms": 1.4099,
+        "p95_ms": 2.511,
+        "p99_ms": 3.1508,
+        "min_ms": 1.278,
+        "max_ms": 3.549,
+        "under_20ms_p99": true
+      },
+      {
+        "intra_threads": 4,
+        "n_iters": 300,
+        "mean_ms": 0.9071,
+        "std_ms": 1.4932,
+        "p50_ms": 0.6353,
+        "p95_ms": 1.4398,
+        "p99_ms": 5.0239,
+        "min_ms": 0.4735,
+        "max_ms": 23.4422,
+        "under_20ms_p99": true
+      },
+      {
+        "intra_threads": 8,
+        "n_iters": 300,
+        "mean_ms": 0.5695,
+        "std_ms": 0.122,
+        "p50_ms": 0.5173,
+        "p95_ms": 0.7809,
+        "p99_ms": 1.0039,
+        "min_ms": 0.4749,
+        "max_ms": 1.5301,
+        "under_20ms_p99": true
+      }
+    ],
+    "cpu_latency_int8": [
+      {
+        "intra_threads": 1,
+        "n_iters": 300,
+        "mean_ms": 1.911,
+        "std_ms": 0.5425,
+        "p50_ms": 1.7205,
+        "p95_ms": 2.9401,
+        "p99_ms": 3.395,
+        "min_ms": 1.3438,
+        "max_ms": 3.8594,
+        "under_20ms_p99": true
+      },
+      {
+        "intra_threads": 4,
+        "n_iters": 300,
+        "mean_ms": 0.9091,
+        "std_ms": 0.1225,
+        "p50_ms": 0.8773,
+        "p95_ms": 1.0879,
+        "p99_ms": 1.2936,
+        "min_ms": 0.7096,
+        "max_ms": 1.702,
+        "under_20ms_p99": true
+      },
+      {
+        "intra_threads": 8,
+        "n_iters": 300,
+        "mean_ms": 0.9182,
+        "std_ms": 0.2326,
+        "p50_ms": 0.8598,
+        "p95_ms": 1.3162,
+        "p99_ms": 1.6031,
+        "min_ms": 0.6824,
+        "max_ms": 2.6828,
+        "under_20ms_p99": true
+      }
+    ]
+  },
+  "spectral_bandpower_shift": {
+    "delta_theta_1_7.5Hz": {
+      "raw_power": 0.462739,
+      "sanitized_power": 0.656152,
+      "change_db": 1.52
+    },
+    "mu_7.5_13.5Hz": {
+      "raw_power": 0.167803,
+      "sanitized_power": 0.000102,
+      "change_db": -32.18
+    },
+    "beta_13.5_31Hz": {
+      "raw_power": 0.178981,
+      "sanitized_power": 0.008845,
+      "change_db": -13.06
+    },
+    "gamma_emg_31_50Hz": {
+      "raw_power": 0.074546,
+      "sanitized_power": 3.7e-05,
+      "change_db": -33.04
+    }
+  },
+  "frozen_models_on_sanitized": {
+    "pytorch_fp32": {
+      "subject_id_all_to_mi": {
+        "n_samples": 6484,
+        "chance_acc": 0.009174,
+        "top1_acc": 0.00725,
+        "balanced_acc": 0.00728,
+        "macro_f1": 0.00316,
+        "top5_acc": 0.04118,
+        "per_subject_summary": {
+          "n_evaluated_subjects": 109,
+          "mean": 0.00728,
+          "std": 0.02187,
+          "min": 0.0,
+          "p10": 0.0,
+          "median": 0.0,
+          "p90": 0.03333,
+          "max": 0.16667,
+          "subjects_above_90pct": 0
+        }
+      },
+      "subject_id_mi_only": {
+        "n_samples": 6484,
+        "chance_acc": 0.009174,
+        "top1_acc": 0.00925,
+        "balanced_acc": 0.00917,
+        "macro_f1": 0.00017,
+        "top5_acc": 0.04858,
+        "per_subject_summary": {
+          "n_evaluated_subjects": 109,
+          "mean": 0.00917,
+          "std": 0.09534,
+          "min": 0.0,
+          "p10": 0.0,
+          "median": 0.0,
+          "p90": 0.0,
+          "max": 1.0,
+          "subjects_above_90pct": 1
+        }
+      },
+      "mi_2class_run_disjoint": {
+        "n_samples": 1640,
+        "chance_acc": 0.5,
+        "top1_acc": 0.6622,
+        "balanced_acc": 0.66207,
+        "macro_f1": 0.66199
+      },
+      "mi_4class_run_disjoint": {
+        "n_samples": 3280,
+        "chance_acc": 0.25,
+        "top1_acc": 0.36494,
+        "balanced_acc": 0.36513,
+        "macro_f1": 0.34387
+      },
+      "mi_2class_cross_subject": {
+        "n_samples": 495,
+        "chance_acc": 0.5,
+        "top1_acc": 0.69091,
+        "balanced_acc": 0.69086,
+        "macro_f1": 0.69086
+      },
+      "mi_4class_cross_subject": {
+        "n_samples": 990,
+        "chance_acc": 0.25,
+        "top1_acc": 0.34343,
+        "balanced_acc": 0.34329,
+        "macro_f1": 0.29067
+      }
+    },
+    "onnx_fp32": {
+      "subject_id_all_to_mi": {
+        "n_samples": 6484,
+        "chance_acc": 0.009174,
+        "top1_acc": 0.00709,
+        "balanced_acc": 0.00712,
+        "macro_f1": 0.00306,
+        "top5_acc": 0.04118,
+        "per_subject_summary": {
+          "n_evaluated_subjects": 109,
+          "mean": 0.00712,
+          "std": 0.02175,
+          "min": 0.0,
+          "p10": 0.0,
+          "median": 0.0,
+          "p90": 0.03333,
+          "max": 0.16667,
+          "subjects_above_90pct": 0
+        }
+      },
+      "subject_id_mi_only": {
+        "n_samples": 6484,
+        "chance_acc": 0.009174,
+        "top1_acc": 0.00925,
+        "balanced_acc": 0.00917,
+        "macro_f1": 0.00017,
+        "top5_acc": 0.04858,
+        "per_subject_summary": {
+          "n_evaluated_subjects": 109,
+          "mean": 0.00917,
+          "std": 0.09534,
+          "min": 0.0,
+          "p10": 0.0,
+          "median": 0.0,
+          "p90": 0.0,
+          "max": 1.0,
+          "subjects_above_90pct": 1
+        }
+      },
+      "mi_2class_run_disjoint": {
+        "n_samples": 1640,
+        "chance_acc": 0.5,
+        "top1_acc": 0.6622,
+        "balanced_acc": 0.66207,
+        "macro_f1": 0.66199
+      },
+      "mi_4class_run_disjoint": {
+        "n_samples": 3280,
+        "chance_acc": 0.25,
+        "top1_acc": 0.36494,
+        "balanced_acc": 0.36513,
+        "macro_f1": 0.34387
+      },
+      "mi_2class_cross_subject": {
+        "n_samples": 495,
+        "chance_acc": 0.5,
+        "top1_acc": 0.69091,
+        "balanced_acc": 0.69086,
+        "macro_f1": 0.69086
+      },
+      "mi_4class_cross_subject": {
+        "n_samples": 990,
+        "chance_acc": 0.25,
+        "top1_acc": 0.34343,
+        "balanced_acc": 0.34329,
+        "macro_f1": 0.29067
+      }
+    },
+    "onnx_int8": {
+      "subject_id_all_to_mi": {
+        "n_samples": 6484,
+        "chance_acc": 0.009174,
+        "top1_acc": 0.00648,
+        "balanced_acc": 0.00651,
+        "macro_f1": 0.00213,
+        "top5_acc": 0.03964,
+        "per_subject_summary": {
+          "n_evaluated_subjects": 109,
+          "mean": 0.00651,
+          "std": 0.02274,
+          "min": 0.0,
+          "p10": 0.0,
+          "median": 0.0,
+          "p90": 0.01667,
+          "max": 0.16667,
+          "subjects_above_90pct": 0
+        }
+      },
+      "subject_id_mi_only": {
+        "n_samples": 6484,
+        "chance_acc": 0.009174,
+        "top1_acc": 0.00925,
+        "balanced_acc": 0.00917,
+        "macro_f1": 0.00017,
+        "top5_acc": 0.04812,
+        "per_subject_summary": {
+          "n_evaluated_subjects": 109,
+          "mean": 0.00917,
+          "std": 0.09534,
+          "min": 0.0,
+          "p10": 0.0,
+          "median": 0.0,
+          "p90": 0.0,
+          "max": 1.0,
+          "subjects_above_90pct": 1
+        }
+      },
+      "mi_2class_run_disjoint": {
+        "n_samples": 1640,
+        "chance_acc": 0.5,
+        "top1_acc": 0.66159,
+        "balanced_acc": 0.66147,
+        "macro_f1": 0.66141
+      },
+      "mi_4class_run_disjoint": {
+        "n_samples": 3280,
+        "chance_acc": 0.25,
+        "top1_acc": 0.36372,
+        "balanced_acc": 0.36389,
+        "macro_f1": 0.34238
+      },
+      "mi_2class_cross_subject": {
+        "n_samples": 495,
+        "chance_acc": 0.5,
+        "top1_acc": 0.69697,
+        "balanced_acc": 0.69694,
+        "macro_f1": 0.69694
+      },
+      "mi_4class_cross_subject": {
+        "n_samples": 990,
+        "chance_acc": 0.25,
+        "top1_acc": 0.34545,
+        "balanced_acc": 0.34529,
+        "macro_f1": 0.2911
+      }
+    }
+  },
+  "adaptive_models_on_sanitized": {
+    "adaptive_subject_id_all_to_mi": {
+      "best_epoch": 30,
+      "val_top1_acc": 0.09778,
+      "test_top1_acc": 0.08513,
+      "test_balanced_acc": 0.08559,
+      "test_macro_f1": 0.07535,
+      "chance_acc": 0.009174,
+      "test_top5_acc": 0.252,
+      "per_subject_summary": {
+        "n_evaluated_subjects": 109,
+        "mean": 0.08559,
+        "std": 0.09632,
+        "min": 0.0,
+        "p10": 0.01667,
+        "median": 0.05,
+        "p90": 0.2,
+        "max": 0.61667,
+        "subjects_above_90pct": 0
+      }
+    },
+    "adapted_mi_2class_run_disjoint": {
+      "best_epoch": 4,
+      "val_top1_acc": 0.75682,
+      "test_top1_acc": 0.73476,
+      "test_balanced_acc": 0.73489,
+      "test_macro_f1": 0.73467,
+      "chance_acc": 0.5
+    },
+    "adapted_mi_4class_run_disjoint": {
+      "best_epoch": 20,
+      "val_top1_acc": 0.43068,
+      "test_top1_acc": 0.41524,
+      "test_balanced_acc": 0.41517,
+      "test_macro_f1": 0.40954,
+      "chance_acc": 0.25
+    }
+  },
+  "elapsed_sec": 2081.63
+}

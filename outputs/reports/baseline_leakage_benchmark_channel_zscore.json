@@ -1,0 +1,303 @@
+{
+  "dataset": {
+    "name": "PhysioNet EEGMMIDB (mne.datasets.eegbci)",
+    "n_subjects": 109,
+    "n_runs_per_subject": 14,
+    "n_edf_files": 1526,
+    "raw_size_gb": 3.6137,
+    "sfreq_distribution": {
+      "160.0": 1490,
+      "128.0": 36
+    },
+    "preprocessed_windows": 42161,
+    "window_sec": 4.0,
+    "window_samples": 640,
+    "target_sfreq": 160.0,
+    "bandpass_hz": [
+      1.0,
+      50.0
+    ],
+    "reference": "CAR",
+    "norm": "channel_zscore"
+  },
+  "benchmarks": {
+    "subject_id_all_to_mi": {
+      "n_classes": 109,
+      "chance_acc": 0.009174,
+      "n_params": 74845,
+      "split_sizes": {
+        "train": 29193,
+        "val": 6484,
+        "test": 6484
+      },
+      "best_epoch": 20,
+      "val_top1_acc": 0.99183,
+      "test_top1_acc": 0.99136,
+      "test_balanced_acc": 0.99117,
+      "test_macro_f1": 0.99122,
+      "test_top5_acc": 0.99985,
+      "leakage_ratio_vs_chance": 108.06,
+      "per_subject_summary": {
+        "n_evaluated_subjects": 109,
+        "mean": 0.99117,
+        "std": 0.02062,
+        "min": 0.88333,
+        "p10": 0.96667,
+        "median": 1.0,
+        "p90": 1.0,
+        "max": 1.0,
+        "subjects_above_90pct": 108
+      },
+      "confusion_matrix": null,
+      "latency_ms": {
+        "cpu_mean_ms": 5.717,
+        "cpu_p95_ms": 6.997,
+        "gpu_mean_ms": 0.693,
+        "gpu_p95_ms": 1.47
+      }
+    },
+    "subject_id_mi_only": {
+      "n_classes": 109,
+      "chance_acc": 0.009174,
+      "n_params": 74845,
+      "split_sizes": {
+        "train": 11227,
+        "val": 1736,
+        "test": 6484
+      },
+      "best_epoch": 29,
+      "val_top1_acc": 0.99827,
+      "test_top1_acc": 0.97101,
+      "test_balanced_acc": 0.97117,
+      "test_macro_f1": 0.97036,
+      "test_top5_acc": 0.99614,
+      "leakage_ratio_vs_chance": 105.84,
+      "per_subject_summary": {
+        "n_evaluated_subjects": 109,
+        "mean": 0.97117,
+        "std": 0.05803,
+        "min": 0.68333,
+        "p10": 0.93333,
+        "median": 1.0,
+        "p90": 1.0,
+        "max": 1.0,
+        "subjects_above_90pct": 101
+      },
+      "confusion_matrix": null,
+      "latency_ms": {
+        "cpu_mean_ms": 5.506,
+        "cpu_p95_ms": 7.025,
+        "gpu_mean_ms": 0.746,
+        "gpu_p95_ms": 1.491
+      }
+    },
+    "mi_2class_run_disjoint": {
+      "n_classes": 2,
+      "chance_acc": 0.5,
+      "n_params": 2874,
+      "split_sizes": {
+        "train": 2837,
+        "val": 440,
+        "test": 1640
+      },
+      "best_epoch": 27,
+      "val_top1_acc": 0.79545,
+      "test_top1_acc": 0.76585,
+      "test_balanced_acc": 0.76592,
+      "test_macro_f1": 0.76584,
+      "test_top5_acc": null,
+      "leakage_ratio_vs_chance": 1.53,
+      "per_subject_summary": {
+        "n_evaluated_subjects": 109,
+        "mean": 0.76563,
+        "std": 0.14568,
+        "min": 0.2,
+        "p10": 0.6,
+        "median": 0.8,
+        "p90": 0.93333,
+        "max": 1.0,
+        "subjects_above_90pct": 21
+      },
+      "confusion_matrix": [
+        [
+          623,
+          202
+        ],
+        [
+          182,
+          633
+        ]
+      ],
+      "latency_ms": {
+        "cpu_mean_ms": 4.77,
+        "cpu_p95_ms": 5.955,
+        "gpu_mean_ms": 0.584,
+        "gpu_p95_ms": 1.068
+      }
+    },
+    "mi_2class_cross_subject": {
+      "n_classes": 2,
+      "chance_acc": 0.5,
+      "n_params": 2874,
+      "split_sizes": {
+        "train": 3927,
+        "val": 495,
+        "test": 495
+      },
+      "best_epoch": 15,
+      "val_top1_acc": 0.77778,
+      "test_top1_acc": 0.7697,
+      "test_balanced_acc": 0.76996,
+      "test_macro_f1": 0.76962,
+      "test_top5_acc": null,
+      "leakage_ratio_vs_chance": 1.54,
+      "per_subject_summary": {
+        "n_evaluated_subjects": 11,
+        "mean": 0.7697,
+        "std": 0.09488,
+        "min": 0.62222,
+        "p10": 0.66667,
+        "median": 0.73333,
+        "p90": 0.88889,
+        "max": 0.93333,
+        "subjects_above_90pct": 1
+      },
+      "confusion_matrix": [
+        [
+          186,
+          64
+        ],
+        [
+          50,
+          195
+        ]
+      ],
+      "latency_ms": {
+        "cpu_mean_ms": 4.685,
+        "cpu_p95_ms": 6.009,
+        "gpu_mean_ms": 0.615,
+        "gpu_p95_ms": 1.113
+      }
+    },
+    "mi_4class_run_disjoint": {
+      "n_classes": 4,
+      "chance_acc": 0.25,
+      "n_params": 3516,
+      "split_sizes": {
+        "train": 5677,
+        "val": 880,
+        "test": 3280
+      },
+      "best_epoch": 52,
+      "val_top1_acc": 0.57955,
+      "test_top1_acc": 0.55274,
+      "test_balanced_acc": 0.55275,
+      "test_macro_f1": 0.55498,
+      "test_top5_acc": null,
+      "leakage_ratio_vs_chance": 2.21,
+      "per_subject_summary": {
+        "n_evaluated_subjects": 109,
+        "mean": 0.5525,
+        "std": 0.16341,
+        "min": 0.2,
+        "p10": 0.33333,
+        "median": 0.53333,
+        "p90": 0.77333,
+        "max": 0.9,
+        "subjects_above_90pct": 3
+      },
+      "confusion_matrix": [
+        [
+          452,
+          77,
+          163,
+          133
+        ],
+        [
+          81,
+          448,
+          165,
+          121
+        ],
+        [
+          80,
+          91,
+          484,
+          165
+        ],
+        [
+          69,
+          118,
+          204,
+          429
+        ]
+      ],
+      "latency_ms": {
+        "cpu_mean_ms": 5.134,
+        "cpu_p95_ms": 7.286,
+        "gpu_mean_ms": 0.75,
+        "gpu_p95_ms": 1.856
+      }
+    },
+    "mi_4class_cross_subject": {
+      "n_classes": 4,
+      "chance_acc": 0.25,
+      "n_params": 3516,
+      "split_sizes": {
+        "train": 7857,
+        "val": 990,
+        "test": 990
+      },
+      "best_epoch": 19,
+      "val_top1_acc": 0.58485,
+      "test_top1_acc": 0.53535,
+      "test_balanced_acc": 0.53534,
+      "test_macro_f1": 0.53767,
+      "test_top5_acc": null,
+      "leakage_ratio_vs_chance": 2.14,
+      "per_subject_summary": {
+        "n_evaluated_subjects": 11,
+        "mean": 0.53535,
+        "std": 0.14617,
+        "min": 0.3,
+        "p10": 0.37778,
+        "median": 0.48889,
+        "p90": 0.71111,
+        "max": 0.77778,
+        "subjects_above_90pct": 0
+      },
+      "confusion_matrix": [
+        [
+          130,
+          27,
+          53,
+          40
+        ],
+        [
+          34,
+          128,
+          50,
+          33
+        ],
+        [
+          31,
+          14,
+          141,
+          62
+        ],
+        [
+          27,
+          28,
+          61,
+          131
+        ]
+      ],
+      "latency_ms": {
+        "cpu_mean_ms": 3.946,
+        "cpu_p95_ms": 4.718,
+        "gpu_mean_ms": 0.444,
+        "gpu_p95_ms": 0.51
+      }
+    }
+  }
+}
