@@ -2,8 +2,8 @@
 
 ## 1. ONNX Export, Parity & CPU Latency (`(1, 64, 640)` window, 300 iterations)
 
-- **FP32 ONNX**: `D:\mozilla\outputs\onnx\sanitizer_fp32.onnx` (75.14 KB)
-- **INT8 ONNX (`QOperator` dense Conv INT8 + FP32 grouped FIR)**: `D:\mozilla\outputs\onnx\sanitizer_int8.onnx` (74.84 KB)
+- **FP32 ONNX**: `outputs\onnx\sanitizer_fp32.onnx` (75.14 KB)
+- **INT8 ONNX (`QOperator` dense Conv INT8 + FP32 grouped FIR)**: `outputs\onnx\sanitizer_int8.onnx` (74.84 KB)
 - **Parity (FP32 vs PyTorch)**: Cosine Sim = `1.0`, RMSE = `0.0`
 - **Parity (INT8 vs PyTorch)**: Cosine Sim = `0.998058`, RMSE = `0.06232`
 
