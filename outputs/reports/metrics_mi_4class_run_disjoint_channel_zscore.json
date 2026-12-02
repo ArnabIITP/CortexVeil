@@ -742,6 +742,6 @@
       "sec": 7.18
     }
   ],
-  "checkpoint_path": "D:\\mozilla\\outputs\\checkpoints\\eegnet_mi_4class_run_disjoint_channel_zscore.pt",
+  "checkpoint_path": "outputs\\checkpoints\\eegnet_mi_4class_run_disjoint_channel_zscore.pt",
   "total_train_sec": 445.0
 }

@@ -83,8 +83,8 @@
   "nan_elements_fixed": 0,
   "rms_uv": 28.6012,
   "max_abs_uv": 1295.4711,
-  "memmap_path": "D:\\mozilla\\data\\processed\\signals.dat",
+  "memmap_path": "data\\processed\\signals.dat",
   "memmap_gb": 6.9077,
-  "metadata_path": "D:\\mozilla\\data\\processed\\metadata.npz",
+  "metadata_path": "data\\processed\\metadata.npz",
   "elapsed_sec": 231.14
 }

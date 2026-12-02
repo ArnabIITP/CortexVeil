@@ -411,6 +411,11 @@ def evaluate_all(
                 save_ckpt_path=CHECKPOINTS_DIR / "eegnet_adapted_mi4.pt",
             )
         finally:
+            if "san_store" in locals() and getattr(san_store, "signals", None) is not None:
+                mm = getattr(san_store.signals, "_mmap", None)
+                if mm is not None:
+                    mm.close()
+                del san_store
             if tmp_san_dir.exists():
                 shutil.rmtree(tmp_san_dir, ignore_errors=True)
 

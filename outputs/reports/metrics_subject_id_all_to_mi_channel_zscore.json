@@ -571,6 +571,6 @@
       "sec": 53.94
     }
   ],
-  "checkpoint_path": "D:\\mozilla\\outputs\\checkpoints\\eegnet_subject_id_all_to_mi_channel_zscore.pt",
+  "checkpoint_path": "outputs\\checkpoints\\eegnet_subject_id_all_to_mi_channel_zscore.pt",
   "total_train_sec": 1882.52
 }

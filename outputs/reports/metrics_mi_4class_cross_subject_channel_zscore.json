@@ -410,6 +410,6 @@
       "sec": 9.07
     }
   ],
-  "checkpoint_path": "D:\\mozilla\\outputs\\checkpoints\\eegnet_mi_4class_cross_subject_channel_zscore.pt",
+  "checkpoint_path": "outputs\\checkpoints\\eegnet_mi_4class_cross_subject_channel_zscore.pt",
   "total_train_sec": 364.97
 }

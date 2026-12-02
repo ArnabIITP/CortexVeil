@@ -52,6 +52,8 @@ All evaluations use strictly held-out recording runs (**Runs 12 & 14**) or subje
 | `mi_2class_cross_subject` (`11` subj) | 2 | 50.00% | **76.97%** | 69.09% | 69.09% | 69.70% | N/A |
 | `mi_4class_cross_subject` (`11` subj) | 4 | 25.00% | **53.53%** | 34.34% | 34.34% | 34.54% | N/A |
 
+> **Audit notes**: Frozen `subject_id_mi_only` reads `0.92%` (`1/109`) top-1 accuracy with `1/109` subjects >= `90%` (`macro_f1 = 0.00017`) because its predictions collapse onto a single subject class rather than retaining per-user discriminability, whereas `subject_id_all_to_mi` (`0.65%` INT8 / `0.71%` FP32) achieves `0/109` subjects >= `90%` (`max = 16.67%`) and holds to `8.51%` under a 30-epoch retrained auditor. Spectrally, suppressing `7.5–13.5 Hz` Mu/IAPF (`-32.18 dB`) strips identity-bearing alpha peaks while retaining `73.48%` adapted 2-class lateralized decoding, creating an intentional accuracy tradeoff on 4-class Fists-vs-Feet (`55.27%` -> `36.37%` frozen / `41.52%` adapted) that depends more strongly on sensorimotor Mu rhythms.
+
 ### 2. ONNX CPU Inference Latency (`(1, 64, 640)` window, 300 iterations)
 
 | Artifact | Size | Threads | Mean (ms) | p50 (ms) | p95 (ms) | p99 (ms) | Cosine vs PyTorch |

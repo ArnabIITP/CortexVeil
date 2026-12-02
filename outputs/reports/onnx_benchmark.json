@@ -1,9 +1,9 @@
 {
   "dry_run": false,
-  "checkpoint": "D:\\mozilla\\outputs\\checkpoints\\signal_sanitizer.pt",
-  "fp32_onnx_path": "D:\\mozilla\\outputs\\onnx\\sanitizer_fp32.onnx",
+  "checkpoint": "outputs\\checkpoints\\signal_sanitizer.pt",
+  "fp32_onnx_path": "outputs\\onnx\\sanitizer_fp32.onnx",
   "fp32_size_kb": 75.14,
-  "int8_onnx_path": "D:\\mozilla\\outputs\\onnx\\sanitizer_int8.onnx",
+  "int8_onnx_path": "outputs\\onnx\\sanitizer_int8.onnx",
   "int8_size_kb": 74.84,
   "parity": {
     "n_samples": 64,

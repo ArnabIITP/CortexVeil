@@ -292,6 +292,6 @@
       "sec": 90.19
     }
   ],
-  "checkpoint_path": "D:\\mozilla\\outputs\\checkpoints\\signal_sanitizer.pt",
+  "checkpoint_path": "outputs\\checkpoints\\signal_sanitizer.pt",
   "total_train_sec": 1882.63
 }
