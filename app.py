@@ -173,7 +173,7 @@ def _init_session_state() -> None:
     if "consent_key_tag" not in st.session_state:
         st.session_state.consent_key_tag = None
     if "window_idx" not in st.session_state:
-        st.session_state.window_idx = 0
+        st.session_state.window_idx = 1
     if "bids_export_res" not in st.session_state:
         st.session_state.bids_export_res = None
     if "permitted_tasks" not in st.session_state:
@@ -232,7 +232,7 @@ def _plot_attacker_top5(res: dict, true_subj_label: str | None) -> go.Figure:
         line_dash="dash",
         line_color="#10b981",
         annotation_text="Chance (0.92%)",
-        annotation_position="bottom right",
+        annotation_position="top right",
     )
     fig.update_layout(
         title=dict(text="Subject-ID Attacker (109 Classes) - Top-5", font=dict(size=13), y=0.96, yanchor="top"),
@@ -381,9 +381,9 @@ def _plot_waveforms(
         title=dict(text=f"EEG Trace - {group_name} (4.0 s @ 160 Hz)", font=dict(size=13), y=0.96, yanchor="top"),
         xaxis_title="Time (s)",
         yaxis_title="Amplitude + Offset",
-        height=245,
-        margin=dict(l=15, r=15, t=34, b=58),
-        legend=dict(orientation="h", yanchor="top", y=-0.24, xanchor="center", x=0.5, font=dict(size=10)),
+        height=265,
+        margin=dict(l=15, r=15, t=34, b=72),
+        legend=dict(orientation="h", yanchor="top", y=-0.36, xanchor="center", x=0.5, font=dict(size=10)),
     )
     return fig
 
@@ -433,9 +433,9 @@ def _plot_psd(res: dict, firewall_on: bool) -> go.Figure:
         xaxis_title="Frequency (Hz)",
         xaxis_range=[1, 50],
         yaxis_title="Power (dB)",
-        height=245,
-        margin=dict(l=15, r=15, t=34, b=58),
-        legend=dict(orientation="h", yanchor="top", y=-0.24, xanchor="center", x=0.5, font=dict(size=11)),
+        height=265,
+        margin=dict(l=15, r=15, t=34, b=72),
+        legend=dict(orientation="h", yanchor="top", y=-0.36, xanchor="center", x=0.5, font=dict(size=11)),
     )
     return fig
 
@@ -500,9 +500,9 @@ def _render_cohort_tab(engine: DashboardEngine) -> None:
             yaxis_title="Test Accuracy (%)",
             yaxis_range=[0, 108],
             barmode="group",
-            height=290,
-            margin=dict(l=20, r=20, t=42, b=58),
-            legend=dict(orientation="h", yanchor="top", y=-0.22, xanchor="center", x=0.5),
+            height=310,
+            margin=dict(l=20, r=20, t=42, b=72),
+            legend=dict(orientation="h", yanchor="top", y=-0.36, xanchor="center", x=0.5),
         )
         st.plotly_chart(fig_cohort)
 
@@ -542,9 +542,9 @@ def _render_cohort_tab(engine: DashboardEngine) -> None:
             yaxis_title="Latency (ms)",
             yaxis_range=[0, 22],
             barmode="group",
-            height=290,
-            margin=dict(l=20, r=20, t=42, b=58),
-            legend=dict(orientation="h", yanchor="top", y=-0.22, xanchor="center", x=0.5),
+            height=310,
+            margin=dict(l=20, r=20, t=42, b=72),
+            legend=dict(orientation="h", yanchor="top", y=-0.36, xanchor="center", x=0.5),
         )
         st.plotly_chart(fig_lat)
 
@@ -785,8 +785,15 @@ def main() -> None:
 
         k5.metric(
             "ONNX CPU Latency",
-            f"{res['sanitize_ms']:.2f} ms" if firewall_on else "0.00 ms (Bypass)",
-            "< 20.0 ms budget" if res["sanitize_ms"] < 20.0 else "Over budget",
+            f"{res['sanitize_ms']:.2f} ms" if firewall_on else "0.00 ms",
+            (
+                "< 20.0 ms budget"
+                if res["sanitize_ms"] < 20.0
+                else "Over budget"
+            )
+            if firewall_on
+            else "Bypassed",
+            delta_color="normal" if firewall_on else "off",
         )
 
         posthoc_parts = []
